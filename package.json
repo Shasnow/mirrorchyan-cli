@@ -1,0 +1,46 @@
+{
+  "name": "mirrorchyan-cli",
+  "version": "0.1.0",
+  "description": "Mirror酱命令行工具：查找、查看和下载 MirrorChyan 上的软件",
+  "type": "module",
+  "bin": {
+    "mirrorchyan-cli": "dist/index.js",
+    "mirrorchyan": "dist/index.js",
+    "mrc": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mirrorchyan",
+    "mirror酱",
+    "cli",
+    "download"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Shasnow/mirrorchyan-cli.git"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "cli-table3": "^0.6.5",
+    "commander": "^12.1.0",
+    "picocolors": "^1.1.1",
+    "string-width": "^7.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsup": "^8.3.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
