@@ -43,7 +43,7 @@ export async function runDownload(
 
   if (!cdk) {
     throw new Error(
-      "下载需要 Mirror酱 CDK。请使用 --cdk 或环境变量 MIRRORCHYAN_CDK 提供；可在 https://mirrorchyan.com 购买。"
+      "下载需要 Mirror酱 CDK。请使用 --cdk 或环境变量 MIRRORCHYAN_CDK 提供；可在 https://mirrorchyan.com?source=mirrorchyan-cli 购买。"
     );
   }
 
