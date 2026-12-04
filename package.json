@@ -1,6 +1,6 @@
 {
   "name": "mirrorchyan-cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Mirror酱命令行工具：查找、查看和下载 MirrorChyan 上的软件",
   "type": "module",
   "bin": {
