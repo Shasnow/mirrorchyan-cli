@@ -7,20 +7,21 @@ on:
 
 permissions:
   contents: read
+  id-token: write # 可信发布（OIDC）必需
 
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
       - name: 检出代码
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: 配置 Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version: 24 # 可信发布要求 Node >= 22.14、npm >= 11.5.1
           registry-url: https://registry.npmjs.org
-          cache: npm
+          package-manager-cache: false # 发布构建不使用缓存
 
       - name: 安装依赖
         run: npm ci
@@ -42,5 +43,3 @@ jobs:
 
       - name: 发布到 npm
         run: npm publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
