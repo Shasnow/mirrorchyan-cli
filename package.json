@@ -1,7 +1,7 @@
 {
   "name": "mirrorchyan-cli",
-  "version": "0.1.1",
-  "description": "Mirror酱命令行工具：查找、查看和下载 MirrorChyan 上的软件",
+  "version": "0.2.0",
+  "description": "Mirror酱命令行工具：查找、查看、安装、管理和下载 MirrorChyan 上的软件",
   "type": "module",
   "bin": {
     "mirrorchyan-cli": "dist/index.js",
@@ -32,6 +32,7 @@
   },
   "license": "MIT",
   "dependencies": {
+    "adm-zip": "^0.6.1",
     "cli-table3": "^0.6.5",
     "commander": "^12.1.0",
     "picocolors": "^1.1.1",
