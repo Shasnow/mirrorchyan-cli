@@ -14,6 +14,18 @@ interface UpdateCache {
   latestVersion: string;
 }
 
+/** npx / npm exec 运行时不提示升级，避免误导为全局安装升级 */
+function isNpxExecution(): boolean {
+  if (
+    process.env.npm_command === "exec" ||
+    process.env.npm_lifecycle_event === "npx"
+  ) {
+    return true;
+  }
+  const entry = process.argv[1] ?? "";
+  return /[\\/]_npx[\\/]/.test(entry);
+}
+
 function shouldCheck(): boolean {
   if (process.env.NO_UPDATE_NOTIFIER || process.env.MIRRORCHYAN_NO_UPDATE_CHECK) {
     return false;
@@ -22,6 +34,9 @@ function shouldCheck(): boolean {
     return false;
   }
   if (process.argv.includes("--json")) {
+    return false;
+  }
+  if (isNpxExecution()) {
     return false;
   }
   return Boolean(process.stderr.isTTY);
